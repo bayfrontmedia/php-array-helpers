@@ -6,6 +6,7 @@ PHP helper class to provide useful array functions.
 - [Author](#author)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Tests](#tests)
 - [Usage](#usage)
 
 ## License
@@ -21,12 +22,20 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Requirements
 
-* PHP `^8.0` (Tested up to `8.4`)
+- PHP `^8.0` (Tested up to `8.5`)
 
 ## Installation
 
-```
+```shell
 composer require bayfrontmedia/php-array-helpers
+```
+
+## Tests
+
+```shell
+composer install
+composer test
+composer analyse
 ```
 
 ## Usage
@@ -75,7 +84,7 @@ The key values will never be an array, even if empty. Empty arrays will be dropp
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'first_name' => 'John',
@@ -107,7 +116,7 @@ Converts array in "dot" notation to a standard multidimensional array.
 
 **Example:**
 
-```
+```php
 $array = [
     'name.first_name' => 'John',
     'name.last_name' => 'Doe'
@@ -136,7 +145,7 @@ Set an array item to a given value using "dot" notation.
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'first_name' => 'John',
@@ -166,7 +175,7 @@ Checks if array key exists and not null using "dot" notation.
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'first_name' => 'John',
@@ -199,7 +208,7 @@ Get an item from an array using "dot" notation, returning an optional default va
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'first_name' => 'John',
@@ -230,7 +239,7 @@ Returns an array of values for a given key from an array using "dot" notation.
 
 **Example:**
 
-```
+```php
 $array = [
     [
         'user_id' => 110,
@@ -255,6 +264,8 @@ $array = Arr::pluck($array, 'username', 'user_id');
 
 Remove a single key, or an array of keys from a given array using "dot" notation.
 
+Keys whose path does not exist are ignored.
+
 **Parameters:**
 
 - `$array` (array): Original array
@@ -266,7 +277,7 @@ Remove a single key, or an array of keys from a given array using "dot" notation
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'first_name' => 'John',
@@ -296,7 +307,7 @@ Returns the original array except given key(s).
 
 **Example:**
 
-```
+```php
 $array = [
     'user_id' => 110,
     'username' => 'John',
@@ -325,7 +336,7 @@ Returns the original array except given value(s).
 
 **Example:**
 
-```
+```php
 $array = [
     'John',
     'Jane',
@@ -354,7 +365,7 @@ Returns only desired key(s) from an array.
 
 **Example:**
 
-```
+```php
 $array = [
     'user_id' => 110,
     'username' => 'John',
@@ -383,7 +394,7 @@ Returns array of missing keys from the original array, or an empty array if none
 
 **Example:**
 
-```
+```php
 $array = [
     'user_id' => 110,
     'username' => 'John',
@@ -415,7 +426,7 @@ Checks if keys are missing from the original array.
 
 **Example:**
 
-```
+```php
 $array = [
     'user_id' => 110,
     'username' => 'John',
@@ -448,9 +459,13 @@ Sort a multidimensional array by a given key in ascending (optionally, descendin
 
 - (array)
 
+**Throws:**
+
+- `ValueError` (if the key does not exist in every item)
+
 **Example:**
 
-```
+```php
 $clients = [
     [
         'first_name' => 'John',
@@ -473,6 +488,8 @@ $sorted = Arr::multisort($clients, 'first_name');
 
 Sort a numerically indexed array of multidimensional arrays by a given key in ascending (optionally, descending) order.
 
+Numeric values are compared as numbers. All other values are compared as strings.
+
 **Parameters:**
 
 - `$array` (array): Numerically indexed array of multidimensional arrays
@@ -485,7 +502,7 @@ Sort a numerically indexed array of multidimensional arrays by a given key in as
 
 **Example:**
 
-```
+```php
 $contacts = [
     [
         'id' => 1,
@@ -529,7 +546,7 @@ Rename array keys while preserving their order.
 
 **Example:**
 
-```
+```php
 $user = [
     'UserID' => 5,
     'UserEmail' => 'name@example.com',
@@ -564,7 +581,7 @@ Keys from the `$order` array which do not exist in the original array will be ig
 
 **Example:**
 
-```
+```php
 $address = [
     'street' => '123 Main St.',
     'state' => 'IL',
@@ -585,7 +602,7 @@ $address = Arr::order($address, $order);
 
 The above example will return the following array:
 
-```
+```text
 Array
 (
     [street] => 123 Main St.
@@ -606,6 +623,8 @@ Get random items from array.
 If `$count` is greater than or equal to the number of items on the array,
 the original array is returned in random order.
 
+The randomness is not cryptographically secure.
+
 **Parameters:**
 
 - `$array` (array): Original array
@@ -615,9 +634,13 @@ the original array is returned in random order.
 
 - (array)
 
+**Throws:**
+
+- `ValueError` (if `$count` is less than `1` and the array is not empty)
+
 **Example:**
 
-```
+```php
 $array = [
     'John',
     'Jane',
@@ -645,7 +668,7 @@ Convert array into a query string.
 
 **Example:**
 
-```
+```php
 $array = [
     'first_name' => 'Jane',
     'last_name' => 'Doe'
@@ -673,7 +696,7 @@ Return an array of values which exist in a given array.
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'John',
@@ -706,7 +729,7 @@ Do any values exist in a given array.
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'John',
@@ -741,7 +764,7 @@ Do all values exist in a given array.
 
 **Example:**
 
-```
+```php
 $array = [
     'name' => [
         'John',
@@ -777,7 +800,7 @@ Ensure a numerically indexed array of arrays has a given item based on a unique 
 
 **Example:**
 
-```
+```php
 $contacts = [
     [
         'id' => 1,
