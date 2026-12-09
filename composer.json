@@ -32,5 +32,18 @@
     "psr-4": {
       "Bayfront\\ArrayHelpers\\": "src/"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bayfront\\ArrayHelpers\\Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^9.6"
+  },
+  "scripts": {
+    "analyse": "phpstan analyse",
+    "test": "phpunit"
   }
 }

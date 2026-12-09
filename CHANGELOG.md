@@ -12,6 +12,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [2.3.0] - 2026.12.08
+
+### Added
+
+- Added PHPUnit tests, PHPStan analysis (level 9) and a GitHub Actions workflow.
+- Added `.gitattributes` file.
+
+### Changed
+
+- Improved performance of `dot`, `forget`, `numericMultisort`, `getAnyValues`, `hasAnyValues` and `hasAllValues`.
+- Added array value types and `@throws` tags to docblocks.
+- Updated documentation.
+- Tested up to PHP v8.5.
+
+### Fixed
+
+- Fixed bug in `forget` where a key whose path did not exist could remove a different key from the array.
+- Fixed bug in `dot` where integer keys were renumbered.
+- Fixed bug in `numericMultisort` where numeric values were sorted as strings.
+Values are now compared as numbers when every value is numeric (or missing).
+
 ## [2.2.0] - 2025.07.22
 
 ### Added
