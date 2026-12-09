@@ -326,7 +326,9 @@ class Arr
     /**
      * Sort a numerically indexed array of multidimensional arrays by a given key in ascending (optionally, descending) order.
      *
-     * Numeric values are compared as numbers. All other values are compared as strings.
+     * If every value is numeric (or missing), values are compared as numbers.
+     * Otherwise, all values are compared as strings.
+     * Missing values are sorted first in ascending order.
      *
      * @param array<mixed> $array (Numerically indexed array of multidimensional arrays)
      * @param string $key (Key name to sort by in dot notation)
@@ -340,21 +342,44 @@ class Arr
         // Find each value once, rather than on every comparison
 
         $values = [];
+        $numeric = true;
 
         foreach ($array as $k => $item) {
+
             $values[$k] = self::getPath($item, $key);
+
+            if (!is_null($values[$k]) && !is_numeric($values[$k])) {
+                $numeric = false;
+            }
+
         }
 
-        uksort($array, function (int|string $a, int|string $b) use ($values, $descending): int {
+        /*
+         * The comparison is chosen once for the whole array so the order is consistent.
+         * Mixing numeric and string comparisons can rank the same values differently
+         * depending on their original order.
+         */
 
-            $val_a = $values[$a];
-            $val_b = $values[$b];
+        if ($numeric) {
 
-            if (is_numeric($val_a) && is_numeric($val_b)) {
-                $comparison = $val_a <=> $val_b;
-            } else {
-                $comparison = strcmp(self::toString($val_a), self::toString($val_b));
-            }
+            // Missing (null) values sort before all numbers, as they do when compared as strings
+
+            $compare = fn(mixed $a, mixed $b): int => match (true) {
+                $a === null && $b === null => 0,
+                $a === null => -1,
+                $b === null => 1,
+                default => $a <=> $b,
+            };
+
+        } else {
+
+            $compare = fn(mixed $a, mixed $b): int => strcmp(self::toString($a), self::toString($b));
+
+        }
+
+        uksort($array, function (int|string $a, int|string $b) use ($values, $compare, $descending): int {
+
+            $comparison = $compare($values[$a], $values[$b]);
 
             return $descending ? -$comparison : $comparison;
 

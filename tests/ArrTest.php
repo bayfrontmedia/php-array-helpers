@@ -383,6 +383,36 @@ class ArrTest extends TestCase
         $this->assertSame([['x' => 1], ['n' => 'a'], ['n' => 'b']], Arr::numericMultisort($array, 'n'));
     }
 
+    public function testNumericMultisortNumbersWithMissingKey(): void
+    {
+        $array = [['n' => 10], ['x' => 1], ['n' => 9], ['n' => -5]];
+
+        $this->assertSame([['x' => 1], ['n' => -5], ['n' => 9], ['n' => 10]], Arr::numericMultisort($array, 'n'));
+        $this->assertSame([['n' => 10], ['n' => 9], ['n' => -5], ['x' => 1]], Arr::numericMultisort($array, 'n', true));
+    }
+
+    public function testNumericMultisortMixedValuesComparedAsStrings(): void
+    {
+        $expected = ['10', '1a', '9'];
+
+        $permutations = [
+            ['10', '9', '1a'],
+            ['10', '1a', '9'],
+            ['9', '10', '1a'],
+            ['9', '1a', '10'],
+            ['1a', '10', '9'],
+            ['1a', '9', '10'],
+        ];
+
+        foreach ($permutations as $permutation) {
+
+            $array = array_map(fn(string $v): array => ['n' => $v], $permutation);
+
+            $this->assertSame($expected, array_column(Arr::numericMultisort($array, 'n'), 'n'));
+
+        }
+    }
+
     public function testNumericMultisortIsStableAndReindexes(): void
     {
         $array = [5 => ['n' => 1, 'id' => 'a'], 9 => ['n' => 0], 2 => ['n' => 1, 'id' => 'b']];

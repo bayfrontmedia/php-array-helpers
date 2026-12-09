@@ -488,7 +488,9 @@ $sorted = Arr::multisort($clients, 'first_name');
 
 Sort a numerically indexed array of multidimensional arrays by a given key in ascending (optionally, descending) order.
 
-Numeric values are compared as numbers. All other values are compared as strings.
+If every value is numeric (or missing), values are compared as numbers.
+Otherwise, all values are compared as strings.
+Missing values are sorted first in ascending order.
 
 **Parameters:**
 

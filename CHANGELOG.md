@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed bug in `forget` where a key whose path did not exist could remove a different key from the array.
 - Fixed bug in `dot` where integer keys were renumbered.
 - Fixed bug in `numericMultisort` where numeric values were sorted as strings.
+Values are now compared as numbers when every value is numeric (or missing).
 
 ## [2.2.0] - 2025.07.22
 
